@@ -23,7 +23,6 @@ include: "rules/core.smk"
 rule all:
     input:
         bins = expand("results/mihop_core/{sample}/{sample}.bins", sample=samples.index),
-        sample_sheet = samplesheet
     params:
         repo_dir = workflow.basedir,
         sample_types = samples["sample_type"].to_dict()
