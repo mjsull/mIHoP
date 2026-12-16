@@ -5,6 +5,12 @@ properties:
   sample:
     type: string
     description: sample name/identifier
+  sample_type:
+    type: string
+    description: sample type (either sample or neg_control)
+    enum:
+      - sample
+      - neg_control
   fastq_1:
     type: string
     description: path to the first FASTQ file (for paired-end data) or the only FASTQ file (for single-end data)
@@ -13,4 +19,5 @@ properties:
     description: path to the second FASTQ file (for paired-end data); should be null or omitted for single-end data
 required:
   - sample
+  - sample_type
   - fastq_1

@@ -43,6 +43,8 @@ mihop config ## check the default configuration and change if needed > config.cu
 mihop run --samples samples.csv --config config.custom.yaml --cores 48
 ```
 
+The sample sheet includes a `sample_type` column. Use `sample` for clinical samples and `neg_control` for negative controls; `mihop prepare` defaults every generated entry to `sample`.
+
 ## Installation
 
 > coming soon

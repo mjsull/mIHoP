@@ -36,23 +36,25 @@ def get_species_status(pathogen_file, commensal_file, kitome_file):
     return species_status
 
 
-def write_report(bin_files, report_file, species_status, ncbi_dict, neg_control_list="auto", min_bins=5, min_neg_mult=10):
+def write_report(bin_files, report_file, species_status, ncbi_dict, sample_types, min_bins=5, min_neg_mult=10):
     neg_controls = []
     clin_samples = []
     full_tax = {}
-    samples = []
     for bf in bin_files:
         i = os.path.basename(bf)[:-5]
-        samples.append(i)
-        if neg_control_list == "auto" and ("ntc" in i.lower() or "neg" in i.lower() or "-ec-" in i.lower() or "-lib-" in i.lower() or "-lc-" in i.lower()):
+        if i not in sample_types:
+            raise ValueError(f"No sample_type found in sample sheet for sample {i!r}")
+        if sample_types[i] == "neg_control":
             neg_controls.append(i)
-        else:
+        elif sample_types[i] == "sample":
             clin_samples.append(i)
+        else:
+            raise ValueError(f"Unsupported sample_type for {i!r}: {sample_types[i]!r}")
     species_bins_csamples = defaultdict(lambda: defaultdict(lambda: 0))
     species_bins_neg_control = defaultdict(lambda: defaultdict(lambda: 0))
     total_bins = defaultdict(lambda:0)
-    for sample in samples:
-        bin_file = f"bins/{sample}.bins"
+    for bin_file in bin_files:
+        sample = os.path.basename(bin_file)[:-5]
         with open(bin_file, 'r') as f:
             for line in f:
                 species, gtdb, count = line.rstrip().split("\t")
@@ -73,8 +75,8 @@ def write_report(bin_files, report_file, species_status, ncbi_dict, neg_control_
         o.write("\n")
         for species in species_list:
             o.write(species + "\t")
-            if species in gtdb_to_ncbi:
-                slist = [species] + gtdb_to_ncbi[species]
+            if species in ncbi_dict:
+                slist = [species] + ncbi_dict[species]
             else:
                 slist = [species]
             the_status = "Unknown"
@@ -136,4 +138,4 @@ kitome_file = os.path.join(workflow_dir, "data", "kitome.list")
 
 species_status = get_species_status(pathogen_file, commensal_file, kitome_file)
 ncbi_dict = get_ncbi_species(gtdb_to_ncbi)
-write_report(binfile_list, report, species_status, ncbi_dict)
+write_report(binfile_list, report, species_status, ncbi_dict, snakemake.params.sample_types)

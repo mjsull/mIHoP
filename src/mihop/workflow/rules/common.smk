@@ -25,7 +25,7 @@ samples.index.names = ["sample_id"]
 
 def drop_constant_cols(df: pd.DataFrame) -> pd.DataFrame:
     counts = df.nunique(dropna=True)
-    constant_cols = counts[counts <= 1].index
+    constant_cols = [column for column in counts[counts <= 1].index if column != "sample_type"]
     return df.drop(columns=constant_cols)
 
 samples = drop_constant_cols(samples)

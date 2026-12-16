@@ -169,8 +169,8 @@ def prepare(
         reads[read] = path
 
     with output_path.open("w", newline="") as out:
-        out.write(sep.join(("sample", "fastq_1", "fastq_2")) + "\n")
+        out.write(sep.join(("sample", "sample_type", "fastq_1", "fastq_2")) + "\n")
         for sample, reads in sorted(samples.items()):
-            out.write(sep.join((sample, str(reads.get("1", "")), str(reads.get("2", "")))) + "\n")
+            out.write(sep.join((sample, "sample", str(reads.get("1", "")), str(reads.get("2", "")))) + "\n")
 
     return output_path
