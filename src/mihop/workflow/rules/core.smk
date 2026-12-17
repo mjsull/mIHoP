@@ -26,3 +26,15 @@ rule genome_bin:
         "../envs/py.yaml"
     script:
         "../scripts/bin.py"
+
+
+rule report:
+    input:
+        bins = expand("results/mihop_core/{sample}/{sample}.bins", sample=samples.index),
+    params:
+        repo_dir = workflow.basedir,
+        sample_types = samples["sample_type"].to_dict()
+    output:
+        report = "results/final_report.tsv"
+    script:
+        "../scripts/report.py"

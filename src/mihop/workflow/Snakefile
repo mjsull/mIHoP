@@ -22,11 +22,4 @@ include: "rules/core.smk"
 
 rule all:
     input:
-        bins = expand("results/mihop_core/{sample}/{sample}.bins", sample=samples.index),
-    params:
-        repo_dir = workflow.basedir,
-        sample_types = samples["sample_type"].to_dict()
-    output:
-        report = "reports/final_report.tsv"
-    script:
-        "scripts/report.py"
+        "results/final_report.tsv"
